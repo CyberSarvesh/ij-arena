@@ -705,10 +705,7 @@ export function removeGroup(rule: Rule, group: UrlString): Rule {
  * @since 1.6.0
  */
 export function hasPublic(rule: Rule): boolean {
-  return (
-    getIriAll(rule, acp.agent).filter((agent) => agent === acp.PublicAgent)
-      .length > 0
-  );
+  return getIriAll(rule, acp.agent).some((agent) => agent === acp.PublicAgent);
 }
 
 /**
@@ -761,11 +758,7 @@ export function removePublic(rule: Rule): Rule {
  * @since 1.6.0
  */
 export function hasAuthenticated(rule: Rule): boolean {
-  return (
-    getIriAll(rule, acp.agent).filter(
-      (agent) => agent === acp.AuthenticatedAgent,
-    ).length > 0
-  );
+  return getIriAll(rule, acp.agent).some((agent) => agent === acp.AuthenticatedAgent);
 }
 
 /**
@@ -818,10 +811,7 @@ export function removeAuthenticated(rule: Rule): Rule {
  * @since 1.6.0
  */
 export function hasCreator(rule: Rule): boolean {
-  return (
-    getIriAll(rule, acp.agent).filter((agent) => agent === acp.CreatorAgent)
-      .length > 0
-  );
+  return getIriAll(rule, acp.agent).some((agent) => agent === acp.CreatorAgent);
 }
 
 /**
@@ -949,11 +939,7 @@ export function removeClient(rule: Rule, client: WebId): Rule {
  * @since 1.6.0
  */
 export function hasAnyClient(rule: Rule): boolean {
-  return (
-    getIriAll(rule, acp.client).filter(
-      (client) => client === solid.PublicOidcClient,
-    ).length > 0
-  );
+  return getIriAll(rule, acp.client).some((client) => client === solid.PublicOidcClient);
 }
 
 /**
