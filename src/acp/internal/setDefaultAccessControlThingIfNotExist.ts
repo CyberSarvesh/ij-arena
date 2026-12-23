@@ -48,10 +48,7 @@ export function setDefaultAccessControlThingIfNotExist<
 
   // Get the Access Control Resource Thing or create it
   let accessControlResourceThing = getAccessControlResourceThing(resource);
-  if (
-    accessControlResourceThing === null ||
-    typeof accessControlResourceThing === "undefined"
-  ) {
+  if (accessControlResourceThing === null || accessControlResourceThing === undefined) {
     accessControlResourceThing = createThing({ url: getSourceUrl(acr) });
   }
 
