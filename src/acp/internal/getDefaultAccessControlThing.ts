@@ -37,7 +37,7 @@ export function getDefaultAccessControlThing(
 
   if (
     accessControlThing === null ||
-    typeof accessControlThing === "undefined"
+    accessControlThing === undefined
   ) {
     return createThing({ url: defaultAccessControlUrl });
   }
