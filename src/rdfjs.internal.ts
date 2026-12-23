@@ -294,8 +294,7 @@ export function subjectToRdfJsQuads(
           node,
           graphNode,
         );
-        quads.push(blankNodeObjectQuad);
-        quads.push(...blankNodeSubjectQuads);
+        quads.push(blankNodeObjectQuad, ...blankNodeSubjectQuads);
       }
     });
   });
