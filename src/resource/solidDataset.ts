@@ -484,7 +484,7 @@ export async function createContainerAt(
       options.initialContent === undefined ? "empty" : "non-empty";
     const errorBody = await response.clone().text();
     throw new FetchError(
-      `Creating the ${containerType} Container at [${url}] failed: [${
+      `Creating the ${containerType} Container at [${normalizedUrl}] failed: [${
         response.status
       }] [${response.statusText}] ${errorBody}.`,
       response,
