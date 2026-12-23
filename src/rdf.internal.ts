@@ -34,7 +34,6 @@ export const localNodeSkolemPrefix =
 export type LocalNodeIri = `${typeof localNodeSkolemPrefix}${string}`;
 export type LocalNodeName = string;
 type DataTypeIriString = XmlSchemaTypeIri | IriString;
-type LocaleString = string;
 export type BlankNodeId = `_:${string}`;
 
 export type Objects = Readonly<
