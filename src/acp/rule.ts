@@ -727,7 +727,7 @@ export function setPublic(rule: Rule): Rule {
   // so it's not in the parameter list:
   // eslint-disable-next-line prefer-rest-params
   if (typeof arguments === "object" && typeof arguments[1] === "boolean") {
-    throw new Error(
+    throw new TypeError(
       "The function `setPublic` no longer takes a second parameter. It is now used together with `removePublic` instead.",
     );
   }
@@ -784,7 +784,7 @@ export function setAuthenticated(rule: Rule): Rule {
   // so it's not in the parameter list:
   // eslint-disable-next-line prefer-rest-params
   if (typeof arguments === "object" && typeof arguments[1] === "boolean") {
-    throw new Error(
+    throw new TypeError(
       "The function `setAuthenticated` no longer takes a second parameter. It is now used together with `removeAuthenticated` instead.",
     );
   }
@@ -840,7 +840,7 @@ export function setCreator(rule: Rule): Rule {
   // so it's not in the parameter list:
   // eslint-disable-next-line prefer-rest-params
   if (typeof arguments === "object" && typeof arguments[1] === "boolean") {
-    throw new Error(
+    throw new TypeError(
       "The function `setCreator` no longer takes a second parameter. It is now used together with `removeCreator` instead.",
     );
   }
