@@ -26,14 +26,10 @@ import type { ImmutableDataset, LocalNodeIri, Subject } from "./rdf.internal";
  * Alias to indicate where we expect to be given a URL represented as an RDF/JS NamedNode.
  */
 export type Url = NamedNode;
-/** @hidden Alias of Url for those who prefer to use IRI terminology. */
-export type Iri = Url;
 /**
  * Alias to indicate where we expect to be given a URL.
  */
 export type UrlString = string;
-/** @hidden Alias of UrlString for those who prefer to use IRI terminology. */
-export type IriString = UrlString;
 /**
  * Alias to indicate where we expect to be given a WebId.
  */
@@ -209,7 +205,8 @@ export function hasResourceInfo<T>(
   const potentialResourceInfo = resource as T & WithResourceInfo;
   return (
     typeof potentialResourceInfo === "object" &&
-    typeof potentialResourceInfo.internal_resourceInfo === "object"
+    typeof potentialResourceInfo.internal_resourceInfo === "object" &&
+    "contentType" in potentialResourceInfo.internal_resourceInfo
   );
 }
 
