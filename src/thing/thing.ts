@@ -69,7 +69,7 @@ export interface GetThingOptions {
 }
 export function getThing(
   solidDataset: SolidDataset,
-  thingUrl: UrlString | Url,
+  thingUrl: Url | UrlString,
   options?: GetThingOptions,
 ): ThingPersisted | null;
 export function getThing(
@@ -79,7 +79,7 @@ export function getThing(
 ): ThingLocal | null;
 export function getThing(
   solidDataset: SolidDataset,
-  thingUrl: UrlString | Url | LocalNodeIri | BlankNodeId,
+  thingUrl: Url | UrlString | LocalNodeIri | BlankNodeId,
   options?: GetThingOptions,
 ): Thing | null;
 /**
@@ -91,7 +91,7 @@ export function getThing(
  */
 export function getThing(
   solidDataset: SolidDataset,
-  thingUrl: UrlString | Url | LocalNodeIri | BlankNodeId,
+  thingUrl: Url | UrlString | LocalNodeIri | BlankNodeId,
   options: GetThingOptions = {},
 ): Thing | null {
   if (!internal_isValidUrl(thingUrl) && !thingUrl.match(/^_:/)) {
@@ -204,7 +204,7 @@ export function setThing<Dataset extends SolidDataset>(
  */
 export function removeThing<Dataset extends SolidDataset>(
   solidDataset: Dataset,
-  thing: UrlString | Url | Thing,
+  thing: Url | UrlString | Thing,
 ): Dataset & WithChangeLog {
   let thingIri: IriString;
   if (isNamedNode(thing)) {
