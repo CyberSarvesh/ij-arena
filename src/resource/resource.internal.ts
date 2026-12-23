@@ -84,20 +84,20 @@ export function internal_parseResourceInfo(
  */
 function parseWacAllowHeader(wacAllowHeader: string) {
   function parsePermissionStatement(permissionStatement: string): Access {
-    const permissions = permissionStatement.split(" ");
-    const writePermission = permissions.includes("write");
+    const permissions = new Set(permissionStatement.split(" "));
+    const writePermission = permissions.has("write");
     return writePermission
       ? {
-          read: permissions.includes("read"),
+          read: permissions.has("read"),
           append: true,
           write: true,
-          control: permissions.includes("control"),
+          control: permissions.has("control"),
         }
       : {
-          read: permissions.includes("read"),
-          append: permissions.includes("append"),
+          read: permissions.has("read"),
+          append: permissions.has("append"),
           write: false,
-          control: permissions.includes("control"),
+          control: permissions.has("control"),
         };
   }
   function getStatementFor(header: string, scope: "user" | "public") {
