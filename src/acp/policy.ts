@@ -538,7 +538,7 @@ export function removeResourcePolicy<ResourceExt extends WithAccessibleAcr>(
       // Policy itself, or by its name, as they do not have access to the ACR
       // directly.
       const policyUrl = new URL(getSourceUrl(acr));
-      policyUrl.hash = `#${policy}`;
+      policyUrl.hash = `#${policyToRemove}`;
       policyToRemove = policyUrl.href;
     }
   }
@@ -585,13 +585,13 @@ export function removeResourceAcrPolicy<ResourceExt extends WithAccessibleAcr>(
   const acr = internal_getAcr(resourceWithAcr);
   let policyToRemove = policy;
   if (typeof policyToRemove === "string") {
-    if (internal_isValidUrl(policyToRemove) === false) {
+    if (internal_isValidUrl(policyToRemove) === true) {
       // If the given Policy to remove is the name of the Policy,
       // resolve it to its full URL — developers usually refer to either the
       // Policy itself, or by its name, as they do not have access to the ACR
       // directly.
       const policyUrl = new URL(getSourceUrl(acr));
-      policyUrl.hash = `#${policy}`;
+      policyUrl.hash = `#${policyToRemove}`;
       policyToRemove = policyUrl.href;
     }
   }
