@@ -37,6 +37,11 @@ import {
 } from "./resource.internal";
 
 /**
+ * A file type that can be written to a Pod.
+ */
+export type WritableFile = File | BlobFile | NodeFile;
+
+/**
  * Options when fetching a file from a Pod.
  *
  * Available options:
@@ -210,7 +215,7 @@ type SaveFileOptions = WriteFileOptions & {
  * @returns A Promise that resolves to the saved file, if available, or `null` if the current user does not have Read access to the newly-saved file. It rejects if saving fails.
  */
 export async function saveFileInContainer<
-  FileExt extends File | BlobFile | NodeFile,
+  FileExt extends WritableFile,
 >(
   folderUrl: Url | UrlString,
   file: FileExt,
@@ -302,7 +307,7 @@ export type WriteFileOptions = GetFileOptions & {
  * @param file The file to be written.
  * @param options Additional parameters for file creation (e.g., media type).
  */
-export async function overwriteFile<FileExt extends File | BlobFile | NodeFile>(
+export async function overwriteFile<FileExt extends WritableFile>(
   fileUrl: Url | UrlString,
   file: FileExt,
   options?: Partial<WriteFileOptions>,
