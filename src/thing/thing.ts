@@ -99,7 +99,7 @@ export function getThing(
   }
 
   const graph =
-    typeof options.scope !== "undefined"
+    options.scope !== undefined
       ? internal_toIriString(options.scope)
       : "default";
   const thingsByIri = solidDataset.graphs[graph] ?? {};
@@ -109,7 +109,7 @@ export function getThing(
       ? resolveLocalIri(getLocalNodeName(thingIri), getSourceUrl(solidDataset))
       : thingIri;
   const thing = thingsByIri[resolvedThingIri];
-  if (typeof thing === "undefined") {
+  if (thing === undefined) {
     return null;
   }
   return thing;
@@ -131,7 +131,7 @@ export function getThingAll(
   } = { acceptBlankNodes: false },
 ): Thing[] {
   const graph =
-    typeof options.scope !== "undefined"
+    options.scope !== undefined
       ? internal_toIriString(options.scope)
       : "default";
   const thingsByIri = solidDataset.graphs[graph] ?? {};
@@ -170,7 +170,7 @@ export function setThing<Dataset extends SolidDataset>(
   const deletedThingPredicates =
     solidDataset.graphs.default[thingIri]?.predicates;
   const deletions =
-    typeof deletedThingPredicates !== "undefined"
+    deletedThingPredicates !== undefined
       ? subjectToRdfJsQuads(
           deletedThingPredicates,
           subjectNode,
@@ -232,7 +232,7 @@ export function removeThing<Dataset extends SolidDataset>(
   const deletedThingPredicates =
     solidDataset.graphs.default[thingIri]?.predicates;
   const deletions =
-    typeof deletedThingPredicates !== "undefined"
+    deletedThingPredicates !== undefined
       ? subjectToRdfJsQuads(
           deletedThingPredicates,
           subjectNode,
@@ -287,7 +287,7 @@ export function createThing(
 export function createThing(options?: CreateThingLocalOptions): ThingLocal;
 export function createThing(options?: CreateThingOptions): Thing;
 export function createThing(options: CreateThingOptions = {}): Thing {
-  if (typeof (options as CreateThingPersistedOptions).url !== "undefined") {
+  if ((options as CreateThingPersistedOptions).url !== undefined) {
     const { url } = options as CreateThingPersistedOptions;
     if (!internal_isValidUrl(url)) {
       throw new ValidThingUrlExpectedError(url);
@@ -337,7 +337,7 @@ export function asUrl<T extends ThingPersisted>(
 export function asUrl(thing: Thing, baseUrl: UrlString): UrlString;
 export function asUrl(thing: Thing, baseUrl?: UrlString): UrlString {
   if (isThingLocal(thing)) {
-    if (typeof baseUrl === "undefined") {
+    if (baseUrl === undefined) {
       throw new Error(
         "The URL of a Thing that has not been persisted cannot be determined without a base URL.",
       );
