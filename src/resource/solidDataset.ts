@@ -185,7 +185,7 @@ export async function responseToSolidDataset(
 
   const mimeType = contentType.split(";")[0];
   const parser = parsers[mimeType];
-  if (typeof parser === "undefined") {
+  if (parser === undefined && mimeType !== "text/turtle") {
     throw new Error(
       `The Resource at [${getSourceUrl(
         resourceInfo,
