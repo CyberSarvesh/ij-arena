@@ -427,7 +427,7 @@ export function internal_getAccessByIri(
     // Modes granted by those rules should be combined:
     ruleTargetIri.forEach((targetIri) => {
       targetIriAccess[targetIri] =
-        typeof targetIriAccess[targetIri] === "undefined"
+        targetIriAccess[targetIri] === undefined
           ? access
           : internal_combineAccessModes([targetIriAccess[targetIri], access]);
     });
