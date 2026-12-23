@@ -28,6 +28,12 @@ import type {
   UrlString,
   WebId,
 } from "../interfaces";
+
+/**
+ * A Rule reference can be a Rule, a Url, or a UrlString.
+ * @since 1.6.0
+ */
+export type RuleReference = Rule | Url | UrlString;
 import { internal_toIriString } from "../interfaces.internal";
 import { getSourceUrl } from "../resource/resource";
 import { addIri } from "../thing/add";
@@ -85,7 +91,7 @@ function isRule(thing: Thing): thing is Rule {
  */
 export function addAllOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return addIri(policy, acp.allOf, rule);
 }
@@ -105,7 +111,7 @@ export function addAllOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function removeAllOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return removeIri(policy, acp.allOf, rule);
 }
@@ -125,7 +131,7 @@ export function removeAllOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function setAllOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return setIri(policy, acp.allOf, rule);
 }
@@ -164,7 +170,7 @@ export function getAllOfRuleUrlAll<P extends Policy | ResourcePolicy>(
  */
 export function addAnyOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return addIri(policy, acp.anyOf, rule);
 }
@@ -184,7 +190,7 @@ export function addAnyOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function removeAnyOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return removeIri(policy, acp.anyOf, rule);
 }
@@ -204,7 +210,7 @@ export function removeAnyOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function setAnyOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return setIri(policy, acp.anyOf, rule);
 }
@@ -243,7 +249,7 @@ export function getAnyOfRuleUrlAll<P extends Policy | ResourcePolicy>(
  */
 export function addNoneOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return addIri(policy, acp.noneOf, rule);
 }
@@ -263,7 +269,7 @@ export function addNoneOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function removeNoneOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return removeIri(policy, acp.noneOf, rule);
 }
@@ -283,7 +289,7 @@ export function removeNoneOfRuleUrl<P extends Policy | ResourcePolicy>(
  */
 export function setNoneOfRuleUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  rule: Rule | Url | UrlString,
+  rule: RuleReference,
 ): P {
   return setIri(policy, acp.noneOf, rule);
 }
