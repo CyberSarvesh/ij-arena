@@ -298,7 +298,7 @@ export function internal_removeEmptyAclRules<Dataset extends AclDataset>(
   const aclRulesToRemove = aclRules.filter(isEmptyAclRule);
 
   // Is this too clever? It iterates over aclRulesToRemove, one by one removing them from aclDataset.
-  const updatedAclDataset = aclRulesToRemove.reduce(removeThing, aclDataset);
+  const updatedAclDataset = aclRulesToRemove.reduce((dataset, rule) => removeThing(aclDataset, rule), aclDataset);
 
   return updatedAclDataset;
 }
