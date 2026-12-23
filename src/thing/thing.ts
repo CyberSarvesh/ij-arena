@@ -128,7 +128,7 @@ export function getThingAll(
      * Can Things local to the current dataset, and having no IRI, be returned ?
      */
     acceptBlankNodes?: boolean;
-  } = { acceptBlankNodes: false },
+  } = { acceptBlankNodes: false } as const,
 ): Thing[] {
   const graph =
     typeof options.scope !== "undefined"
