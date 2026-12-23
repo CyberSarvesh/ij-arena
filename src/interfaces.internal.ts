@@ -40,12 +40,12 @@ export function normalizeUrl(
   const normalizedUrl = new URL(inputUrl);
 
   // Collapse slash sequences.
-  normalizedUrl.pathname = normalizedUrl.pathname.replace(/\/\/+/g, "/");
+  normalizedUrl.pathname = normalizedUrl.pathname.replace(/\/\/+/, "/");
 
   // Enforce a trailing slash is present/absent.
   if (
     options.trailingSlash === false &&
-    normalizedUrl.pathname.slice(-1) === "/"
+    normalizedUrl.pathname.endsWith("/")
   ) {
     normalizedUrl.pathname = normalizedUrl.pathname.slice(
       0,
@@ -54,7 +54,7 @@ export function normalizeUrl(
   }
   if (
     options.trailingSlash === true &&
-    normalizedUrl.pathname.slice(-1) !== "/"
+    !normalizedUrl.pathname.endsWith("/")
   ) {
     normalizedUrl.pathname = `${normalizedUrl.pathname}/`;
   }
