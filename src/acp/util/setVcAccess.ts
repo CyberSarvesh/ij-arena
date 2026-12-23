@@ -102,10 +102,11 @@ function createVcPolicy(
 export function setVcAccess(
   resourceWithAcr: WithAccessibleAcr,
   access: Partial<AccessModes>,
-  options: {
+  options?: {
     inherit: boolean;
-  } = { inherit: false },
+  },
 ): WithAccessibleAcr {
+  const { inherit = false } = options ?? {};
   let acr = internal_getAcr(resourceWithAcr);
   const defaultVcPolicyIri = `${getSourceIri(acr)}#${DEFAULT_VC_POLICY_NAME}`;
   const defaultVcMatcherIri = `${getSourceIri(acr)}#${DEFAULT_VC_MATCHER_NAME}`;
