@@ -55,7 +55,7 @@ export function addSubjects(
   dataset: SolidDataset,
   subjects: SubjectPredicateObjectTuple[],
 ): SolidDataset {
-  return subjects.reduce(addSubject, dataset);
+  return subjects.reduce((ds, subject) => addSubject(dataset, subject), dataset);
 }
 
 /** @hidden */
