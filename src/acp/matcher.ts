@@ -636,9 +636,8 @@ export function removeAgent(matcher: Matcher, agent: WebId): Matcher {
  * @since Not released yet.
  */
 export function hasPublic(matcher: Matcher): boolean {
-  return (
-    getIriAll(matcher, acp.agent).filter((agent) => agent === acp.PublicAgent)
-      .length > 0
+  return getIriAll(matcher, acp.agent).some(
+    (agent) => agent === acp.PublicAgent,
   );
 }
 
@@ -692,10 +691,8 @@ export function removePublic(matcher: Matcher): Matcher {
  * @since Not released yet.
  */
 export function hasAuthenticated(matcher: Matcher): boolean {
-  return (
-    getIriAll(matcher, acp.agent).filter(
-      (agent) => agent === acp.AuthenticatedAgent,
-    ).length > 0
+  return getIriAll(matcher, acp.agent).some(
+    (agent) => agent === acp.PublicAgent,
   );
 }
 
@@ -749,9 +746,8 @@ export function removeAuthenticated(matcher: Matcher): Matcher {
  * @since Not released yet.
  */
 export function hasCreator(matcher: Matcher): boolean {
-  return (
-    getIriAll(matcher, acp.agent).filter((agent) => agent === acp.CreatorAgent)
-      .length > 0
+  return getIriAll(matcher, acp.agent).some(
+    (agent) => agent === acp.CreatorAgent,
   );
 }
 
@@ -886,10 +882,8 @@ export function removeClient(matcher: Matcher, client: Url | string): Matcher {
  * @deprecated
  */
 export function hasAnyClient(matcher: Matcher): boolean {
-  return (
-    getIriAll(matcher, acp.client).filter(
-      (client) => client === solid.PublicOidcClient,
-    ).length > 0
+  return getIriAll(matcher, acp.client).some(
+    (client) => client === solid.PublicOidcClient,
   );
 }
 
