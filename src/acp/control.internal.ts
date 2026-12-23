@@ -20,6 +20,8 @@
 
 import { acp, rdf } from "../constants";
 import type { ThingPersisted, Url, UrlString } from "../interfaces";
+
+export type PolicyUrl = Url | UrlString | ThingPersisted;
 import { getSourceUrl } from "../resource/resource";
 import { internal_cloneResource } from "../resource/resource.internal";
 import { addIri } from "../thing/add";
@@ -198,7 +200,7 @@ export function internal_setControl<ResourceExt extends WithAccessibleAcr>(
  */
 export function internal_addPolicyUrl(
   accessControl: Control,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): Control {
   return addIri(accessControl, acp.apply, policyUrl);
 }
@@ -236,9 +238,9 @@ export function internal_getPolicyUrlAll(accessControl: Control): UrlString[] {
  */
 export function internal_removePolicyUrl(
   accessControl: Control,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): Control {
-  return removeIri(accessControl, acp.apply, policyUrl);
+  return removeIri(accessControl, acp.applyMembers, policyUrl);
 }
 /**
  * ```{note} The Web Access Control specification is not yet finalised. As such, this
@@ -274,7 +276,7 @@ export function internal_removePolicyUrlAll(accessControl: Control): Control {
  */
 export function internal_addMemberPolicyUrl(
   accessControl: Control,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): Control {
   return addIri(accessControl, acp.applyMembers, policyUrl);
 }
@@ -314,7 +316,7 @@ export function internal_getMemberPolicyUrlAll(
  */
 export function internal_removeMemberPolicyUrl(
   accessControl: Control,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): Control {
   return removeIri(accessControl, acp.applyMembers, policyUrl);
 }
