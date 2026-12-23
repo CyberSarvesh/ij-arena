@@ -38,6 +38,9 @@ import { hasAccessibleAcr } from "./acp";
 import type { AccessControlResource, Control } from "./control";
 
 /** @hidden */
+export type PolicyUrl = Url | UrlString | ThingPersisted;
+
+/** @hidden */
 export function internal_getAcr(
   resource: WithAccessibleAcr,
 ): AccessControlResource {
@@ -198,7 +201,7 @@ export function internal_setControl<ResourceExt extends WithAccessibleAcr>(
  */
 export function internal_addPolicyUrl(
   accessControl: Control,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): Control {
   return addIri(accessControl, acp.apply, policyUrl);
 }
