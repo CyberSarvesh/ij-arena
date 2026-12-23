@@ -10,3 +10,5 @@ The code is a plain copy of [CyberSarvesh/ij-target](https://github.com/CyberSar
 commit `f62dfab510bcac03b0af5cc775ad4c243235adea`, which is a fork of [inrupt/solid-client-js](https://github.com/inrupt/solid-client-js)
 (MIT, see [LICENSE](LICENSE)). It is not affiliated with or endorsed by Inrupt.
 The original README is in [UPSTREAM_README.md](UPSTREAM_README.md).
+
+SonarQube Cloud analyses this copy automatically, on `main` and on every pull request.
