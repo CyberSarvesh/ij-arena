@@ -450,7 +450,7 @@ function addLiteralOfType<T extends Thing>(
   thing: T,
   property: Url | UrlString,
   value: string,
-  type: XmlSchemaTypeIri | UrlString,
+  type: XmlSchemaTypeIri,
 ): T {
   internal_throwIfNotThing(thing);
   if (!internal_isValidUrl(property)) {
