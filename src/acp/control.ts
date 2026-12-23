@@ -33,7 +33,8 @@ import { getSourceUrl } from "../resource/resource";
 import { addIri } from "../thing/add";
 import { getIriAll, getUrlAll } from "../thing/get";
 import { removeAll, removeIri } from "../thing/remove";
-import { createThing, getThing, setThing } from "../thing/thing";
+import { createThing, getThing, setThing, isThingLocal, asIri } from "../thing/thing";
+import { isNamedNode } from "../datatypes";
 import type { WithAccessibleAcr } from "./acp";
 import {
   internal_addMemberPolicyUrl,
@@ -50,6 +51,23 @@ import {
   internal_setAcr,
   internal_setControl,
 } from "./control.internal";
+
+/**
+ * Extracts a URL string from a Url, UrlString, or ThingPersisted.
+ * @internal
+ */
+function getPolicyUrlString(policyUrl: Url | UrlString | ThingPersisted): UrlString {
+  if (isNamedNode(policyUrl)) {
+    return policyUrl.value;
+  }
+  if (typeof policyUrl === "string") {
+    return policyUrl;
+  }
+  if (isThingLocal(policyUrl)) {
+    return policyUrl.url;
+  }
+  return asIri(policyUrl);
+}
 
 /**
  * ```{note} The Web Access Control specification is not yet finalised. As such, this
@@ -251,7 +269,8 @@ export function removeAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   if (acrThing === null) {
     return resourceWithAcr;
   }
-  if (!getIriAll(acrThing, acp.access).includes(policyUrl.toString())) {
+  const policyUrlString = getPolicyUrlString(policyUrl);
+  if (!getIriAll(acrThing, acp.access).includes(policyUrlString)) {
     return resourceWithAcr;
   }
   const updatedAcrThing = removeIri(acrThing, acp.access, policyUrl);
@@ -284,7 +303,8 @@ export function removeMemberAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   if (acrThing === null) {
     return resourceWithAcr;
   }
-  if (!getIriAll(acrThing, acp.accessMembers).includes(policyUrl.toString())) {
+  const policyUrlString = getPolicyUrlString(policyUrl);
+  if (!getIriAll(acrThing, acp.accessMembers).includes(policyUrlString)) {
     return resourceWithAcr;
   }
   const updatedAcrThing = removeIri(acrThing, acp.accessMembers, policyUrl);
