@@ -95,7 +95,7 @@ export function getProfileJwksIri(
 }
 
 const isJwks = (jwksDocument: Jwks | unknown): jwksDocument is Jwks => {
-  return typeof (jwksDocument as Jwks).keys !== "undefined";
+  return (jwksDocument as Jwks).keys !== undefined;
 };
 
 /**
