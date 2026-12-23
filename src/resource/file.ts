@@ -358,7 +358,7 @@ function hasHeadersObjectForEach(
 export function flattenHeaders(
   headersToFlatten: Headers | Record<string, string> | string[][] | undefined,
 ): Record<string, string> {
-  if (typeof headersToFlatten === "undefined") {
+  if (headersToFlatten === undefined) {
     return {};
   }
 
