@@ -235,7 +235,7 @@ export function deserializeDatetime(literalString: string): Date | null {
   // The date string can optionally be prefixed with `-`,
   // in which case the year is negative:
   const [yearMultiplier, dateString] =
-    signedDateString.charAt(0) === "-"
+    signedDateString.startsWith("-")
       ? [-1, signedDateString.substring(1)]
       : [1, signedDateString];
   const [yearString, monthString, dayString] = dateString.split("-");
@@ -325,7 +325,7 @@ export function deserializeDate(literalString: string): Date | null {
   // The date string can optionally be prefixed with `-`,
   // in which case the year is negative:
   const [yearMultiplier, dateString] =
-    signedDateString.charAt(0) === "-"
+    signedDateString.startsWith("-")
       ? [-1, signedDateString.substring(1)]
       : [1, signedDateString];
   const [yearString, monthString, dayAndTimezoneString] = dateString.split("-");
@@ -383,7 +383,7 @@ function getTimezoneOffsets(timezoneString: string): [number, number] {
   if (timezoneString === "Z") {
     return [0, 0];
   }
-  const multiplier = timezoneString.charAt(0) === "+" ? 1 : -1;
+  const multiplier = timezoneString.startsWith("+") ? 1 : -1;
   const [hourString, minuteString] = timezoneString.substring(1).split(":");
   const hours = Number.parseInt(hourString, 10);
   const minutes = Number.parseInt(minuteString, 10);
