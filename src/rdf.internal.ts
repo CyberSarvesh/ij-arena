@@ -73,9 +73,7 @@ export const { freeze } = Object;
 export function isLocalNodeIri(
   iri: LocalNodeIri | IriString,
 ): iri is LocalNodeIri {
-  return (
-    iri.substring(0, localNodeSkolemPrefix.length) === localNodeSkolemPrefix
-  );
+  return iri.startsWith(localNodeSkolemPrefix);
 }
 export function getLocalNodeName(localNodeIri: LocalNodeIri): string {
   return localNodeIri.substring(localNodeSkolemPrefix.length);
@@ -85,7 +83,7 @@ export function getLocalNodeIri(localNodeName: string): LocalNodeIri {
 }
 
 export function isBlankNodeId<T>(value: T | BlankNodeId): value is BlankNodeId {
-  return typeof value === "string" && value.substring(0, 2) === "_:";
+  return typeof value === "string" && value.startsWith("_:");
 }
 
 export function getBlankNodeValue(blankNodeId: BlankNodeId): string {
