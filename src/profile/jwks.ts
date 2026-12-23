@@ -94,8 +94,8 @@ export function getProfileJwksIri(
   );
 }
 
-const isJwks = (jwksDocument: Jwks | unknown): jwksDocument is Jwks => {
-  return typeof (jwksDocument as Jwks).keys !== "undefined";
+const isJwks = (jwksDocument: unknown): jwksDocument is Jwks => {
+  return typeof (jwksDocument as Jwks).keys !== "undefined" && Array.isArray((jwksDocument as Jwks).keys) && (jwksDocument as Jwks).keys.length > 0;
 };
 
 /**
