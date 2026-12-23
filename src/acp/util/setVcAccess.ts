@@ -141,7 +141,7 @@ export function setVcAccess(
   }
 
   // Write the changed access control, policy and matchers in the ACR
-  acr = [acrThing, accessControl, policy, matcher].reduce(setThing, acr);
+  acr = [acrThing, accessControl, policy, matcher].reduce((dataset, thing) => setThing(dataset, thing), acr);
 
   if (options.inherit) {
     // Add triples to the member access control and link it to the ACR only
@@ -157,7 +157,7 @@ export function setVcAccess(
       acrThing = addIri(acrThing, ACP.memberAccessControl, memberAccessControl);
     }
 
-    acr = [acrThing, memberAccessControl].reduce(setThing, acr);
+    acr = [acrThing, memberAccessControl].reduce((dataset, thing) => setThing(acr, thing), acr);
   }
 
   return setAcr(resourceWithAcr, acr);
