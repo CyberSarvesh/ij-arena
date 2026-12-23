@@ -444,7 +444,7 @@ export function getResourcePolicyAll(
 ): (ResourcePolicy | AnonymousResourcePolicy)[];
 export function getResourcePolicyAll(
   resourceWithAcr: WithAccessibleAcr,
-  options: { acceptBlankNodes: boolean } = { acceptBlankNodes: false },
+  options: { acceptBlankNodes: boolean } = { acceptBlankNodes: false } as const,
 ): (ResourcePolicy | AnonymousResourcePolicy)[] {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
