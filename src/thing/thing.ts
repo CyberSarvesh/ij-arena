@@ -338,8 +338,8 @@ export function asUrl(thing: Thing, baseUrl: UrlString): UrlString;
 export function asUrl(thing: Thing, baseUrl?: UrlString): UrlString {
   if (isThingLocal(thing)) {
     if (typeof baseUrl === "undefined") {
-      throw new Error(
-        "The URL of a Thing that has not been persisted cannot be determined without a base URL.",
+      throw new TypeError(
+        "The URL of a Thing that has not been persisted cannot be determined without a baseUrl.",
       );
     }
     return resolveLocalIri(getLocalNodeName(thing.url), baseUrl);
