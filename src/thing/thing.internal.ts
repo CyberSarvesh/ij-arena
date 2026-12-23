@@ -119,7 +119,7 @@ export function internal_addAdditionsToChangeLog<Dataset extends SolidDataset>(
         const existingDeletion = deletionsAcc.find((deletion) =>
           deletion.equals(addition),
         );
-        if (typeof existingDeletion !== "undefined") {
+        if (existingDeletion !== undefined) {
           return [
             additionsAcc,
             deletionsAcc.filter((deletion) => !deletion.equals(addition)),
@@ -158,7 +158,7 @@ export function internal_addDeletionsToChangeLog<Dataset extends SolidDataset>(
         const existingAddition = additionsAcc.find((addition) =>
           addition.equals(deletion),
         );
-        if (typeof existingAddition !== "undefined") {
+        if (existingAddition !== undefined) {
           return [
             additionsAcc.filter((addition) => !addition.equals(deletion)),
             deletionsAcc,
