@@ -28,6 +28,13 @@ import type {
   WithResourceInfo,
   WithServerResourceInfo,
 } from "../interfaces";
+
+/**
+ * A URL, URL string, or persisted Thing that can be used to reference a Policy.
+ * @since 1.6.0
+ */
+export type PolicyUrl = Url | UrlString | ThingPersisted;
+
 import { hasServerResourceInfo } from "../interfaces";
 import { getSourceUrl } from "../resource/resource";
 import { addIri } from "../thing/add";
@@ -137,7 +144,7 @@ export type WithLinkedAcr<
  */
 export function addAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
@@ -165,7 +172,7 @@ export function addAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
  */
 export function addMemberAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
@@ -242,7 +249,7 @@ export function getMemberAcrPolicyUrlAll<ResourceExt extends WithAccessibleAcr>(
  */
 export function removeAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
@@ -275,7 +282,7 @@ export function removeAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
  */
 export function removeMemberAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
@@ -362,7 +369,7 @@ export function removeMemberAcrPolicyUrlAll<
  */
 export function addPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const control = internal_getInitialisedControl(resourceWithAcr);
   const updatedControl = internal_addPolicyUrl(control, policyUrl);
@@ -385,7 +392,7 @@ export function addPolicyUrl<ResourceExt extends WithAccessibleAcr>(
  */
 export function addMemberPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const control = internal_getInitialisedControl(resourceWithAcr);
   const updatedControl = internal_addMemberPolicyUrl(control, policyUrl);
@@ -457,7 +464,7 @@ export function getMemberPolicyUrlAll<ResourceExt extends WithAccessibleAcr>(
  */
 export function removePolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const controls = internal_getControlAll(resourceWithAcr);
   return controls
@@ -480,7 +487,7 @@ export function removePolicyUrl<ResourceExt extends WithAccessibleAcr>(
  */
 export function removeMemberPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const controls = internal_getControlAll(resourceWithAcr);
   const updatedControls = controls.map((control) =>
