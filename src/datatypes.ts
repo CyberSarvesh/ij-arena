@@ -555,12 +555,12 @@ export function resolveLocalIri(
 ): IriString {
   /* istanbul ignore if [The URL interface is available in the testing environment, so we cannot test this] */
   if (typeof URL !== "function") {
-    throw new Error(
+    throw new TypeError(
       "The URL interface is not available, so an IRI cannot be determined.",
     );
   }
   const thingIri = new URL(resourceIri);
-  thingIri.hash = name;
+  thingIri.hash = name || "#";
   return thingIri.href;
 }
 
