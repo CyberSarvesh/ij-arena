@@ -83,7 +83,7 @@ export function responseToResourceInfo(
   response: Response,
   options: {
     ignoreAuthenticationErrors: boolean;
-  } = { ignoreAuthenticationErrors: false },
+  } = { ignoreAuthenticationErrors: true } as const,
 ): WithServerResourceInfo {
   if (
     internal_isUnsuccessfulResponse(response) &&
