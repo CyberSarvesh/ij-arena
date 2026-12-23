@@ -138,7 +138,6 @@ export type Parser = {
   onComplete: (onCompleteCallback: () => void) => void;
   parse: (source: string, resourceInfo: WithServerResourceInfo) => void;
 };
-type ContentType = string;
 /**
  * Custom parsers to load [[SolidDataset]]s serialised in different RDF formats.
  *
@@ -147,7 +146,7 @@ type ContentType = string;
  * For documentation on how to provide a parser, see [[Parser]].
  */
 export type ParseOptions = {
-  parsers: Record<ContentType, Parser>;
+  parsers: Record<string, Parser>;
 };
 
 /**
@@ -170,7 +169,7 @@ export async function responseToSolidDataset(
 
   const resourceInfo = responseToResourceInfo(response);
 
-  const parsers: Record<ContentType, Parser> = {
+  const parsers: Record<string, Parser> = {
     "text/turtle": getTurtleParser(),
     ...parseOptions.parsers,
   };
