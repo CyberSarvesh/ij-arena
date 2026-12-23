@@ -94,7 +94,7 @@ export function getThing(
   thingUrl: UrlString | Url | LocalNodeIri | BlankNodeId,
   options: GetThingOptions = {},
 ): Thing | null {
-  if (!internal_isValidUrl(thingUrl) && !thingUrl.match(/^_:/)) {
+  if (!internal_isValidUrl(thingUrl) && !/^_:[a-zA-Z0-9]+$/.test(thingUrl)) {
     throw new ValidThingUrlExpectedError(thingUrl);
   }
 
