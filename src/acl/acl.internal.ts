@@ -172,13 +172,13 @@ export async function internal_fetchFallbackAcl(
  */
 export function internal_getContainerPath(resourcePath: string): string {
   const resourcePathWithoutTrailingSlash =
-    resourcePath.substring(resourcePath.length - 1) === "/"
+    resourcePath.endsWith("/")
       ? resourcePath.substring(0, resourcePath.length - 1)
       : resourcePath;
 
   const containerPath = `${resourcePath.substring(
     0,
-    resourcePathWithoutTrailingSlash.lastIndexOf("/"),
+    resourcePath.lastIndexOf("/"),
   )}/`;
 
   return containerPath;
