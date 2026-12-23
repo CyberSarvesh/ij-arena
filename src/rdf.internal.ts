@@ -33,15 +33,15 @@ export const localNodeSkolemPrefix =
   "https://inrupt.com/.well-known/sdk-local-node/" as const;
 export type LocalNodeIri = `${typeof localNodeSkolemPrefix}${string}`;
 export type LocalNodeName = string;
-type DataTypeIriString = XmlSchemaTypeIri | IriString;
-type LocaleString = string;
+type DataTypeIriString = XmlSchemaTypeIri | (IriString & {});
+type LocaleString = string & {};
 export type BlankNodeId = `_:${string}`;
 
 export type Objects = Readonly<
   Partial<{
     literals: Readonly<Record<DataTypeIriString, readonly string[]>>;
     langStrings: Readonly<Record<LocaleString, readonly string[]>>;
-    namedNodes: ReadonlyArray<LocalNodeIri | IriString>;
+    namedNodes: ReadonlyArray<LocalNodeIri | (IriString & {})>;
     blankNodes: ReadonlyArray<Predicates | BlankNodeId>;
   }>
 >;
@@ -50,17 +50,17 @@ export type Predicates = Readonly<Record<IriString, Objects>>;
 
 export type Subject = Readonly<{
   type: "Subject";
-  url: BlankNodeId | LocalNodeIri | IriString;
+  url: BlankNodeId | LocalNodeIri | (IriString & {});
   predicates: Predicates;
 }>;
 
 export type Graph = Readonly<
-  Record<BlankNodeId | LocalNodeIri | IriString, Subject>
+  Record<BlankNodeId | LocalNodeIri | (IriString & {}), Subject>
 >;
 
 export type ImmutableDataset = Readonly<{
   type: "Dataset";
-  graphs: Readonly<Record<IriString, Graph> & { default: Graph }>;
+  graphs: Readonly<Record<(IriString & {}), Graph> & { default: Graph }>;
 }>;
 
 /**
