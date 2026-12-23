@@ -52,7 +52,7 @@ export function getAltProfileUrlAllFrom(
 
   const altProfileUrlAll = getThingAll(webIdProfile)
     .filter((thing) => getIriAll(thing, foaf.primaryTopic).length > 0)
-    .map(asIri)
+    .map((thing) => asIri(thing))
     .concat(webIdThing ? getIriAll(webIdThing, rdfs.seeAlso) : [])
     .concat(webIdThing ? getIriAll(webIdThing, foaf.isPrimaryTopicOf) : [])
     .filter((profileIri) => profileIri !== getSourceIri(webIdProfile));
