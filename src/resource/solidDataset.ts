@@ -200,10 +200,10 @@ export async function responseToSolidDataset(
     const store = new N3Store();
     parser.onError((error) => {
       reject(
-        new Error(
+        new TypeError(
           `Encountered an error parsing the Resource at [${getSourceUrl(
             resourceInfo,
-          )}] with content type [${contentType}]: ${error}`,
+          )}] with content type [${mimeType}]: ${error}`,
         ),
       );
     });
