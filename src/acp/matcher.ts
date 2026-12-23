@@ -56,6 +56,11 @@ export type Matcher = ThingPersisted;
  * @since Not released yet.
  */
 export type ResourceMatcher = ThingPersisted;
+/**
+ * A Matcher or URL (as a NamedNode or string) that can be used to refine a Policy's scope.
+ * @since Not released yet.
+ */
+export type MatcherOrUrl = Matcher | Url | UrlString;
 
 /**
  * @param thing the [[Thing]] to check to see if it's an ACP Matcher or not
@@ -82,7 +87,7 @@ function isMatcher(thing: Thing): thing is Matcher {
  */
 export function addAllOfMatcherUrl<P extends Policy | ResourcePolicy>(
   policy: P,
-  matcher: Matcher | Url | UrlString,
+  matcher: MatcherOrUrl,
 ): P {
   return addIri(policy, acp.allOf, matcher);
 }
