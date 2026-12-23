@@ -114,8 +114,8 @@ function parseWacAllowHeader(wacAllowHeader: string) {
 
     // The given statement should be wrapped in double quotes to be valid:
     if (
-      relevantStatement.charAt(0) !== '"' ||
-      relevantStatement.charAt(relevantStatement.length - 1) !== '"'
+      !relevantStatement.startsWith('"') ||
+      !relevantStatement.endsWith('"')
     ) {
       return "";
     }
