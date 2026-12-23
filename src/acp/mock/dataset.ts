@@ -37,7 +37,7 @@ export function addSubject(
 ): SolidDataset {
   let thing = getThing(dataset, subject[0]);
   // istanbul ignore next
-  if (thing === null || typeof thing === "undefined") {
+  if (thing === null || thing === undefined) {
     thing = createThing({ url: subject[0] });
   }
   for (const predicate of subject[1]) {
