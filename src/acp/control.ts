@@ -28,6 +28,11 @@ import type {
   WithResourceInfo,
   WithServerResourceInfo,
 } from "../interfaces";
+
+/**
+ * A policy URL can be given as a full URL object, a URL string, or a persisted Thing.
+ */
+export type PolicyUrl = Url | UrlString | ThingPersisted;
 import { hasServerResourceInfo } from "../interfaces";
 import { getSourceUrl } from "../resource/resource";
 import { addIri } from "../thing/add";
@@ -137,7 +142,7 @@ export type WithLinkedAcr<
  */
 export function addAcrPolicyUrl<ResourceExt extends WithAccessibleAcr>(
   resourceWithAcr: ResourceExt,
-  policyUrl: Url | UrlString | ThingPersisted,
+  policyUrl: PolicyUrl,
 ): ResourceExt {
   const acr = internal_getAcr(resourceWithAcr);
   const acrUrl = getSourceUrl(acr);
